@@ -1,0 +1,123 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+}
+
+header {
+    background: #007BFF;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #333;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+section {
+    padding: 20px;
+    margin: 10px;
+    background: white;
+    border-radius: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.gallery a {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+footer {
+    text-align: center;
+    background: #007BFF;
+    color: white;
+    padding: 10px;
+}
+/* Hiệu ứng fade-in khi load trang */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Header xuất hiện mượt */
+header {
+    animation: fadeIn 1.2s ease;
+}
+
+/* Hiệu ứng hover menu */
+nav a {
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700;
+    transform: scale(1.1);
+}
+
+/* Gạch chân chạy */
+nav a::after {
+    content: \"\";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #ffd700;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Hiệu ứng ảnh nổi */
+.gallery img {
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1) rotate(1deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Hiệu ứng footer */
+footer {
+    animation: fadeIn 1.5s ease;
+}
